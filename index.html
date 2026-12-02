@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advent Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: cosy, playful, hand-made — a paper calendar pinned to the fridge.
+IDEA: a printed advent calendar with 24 cardboard doors that swing open.
+PICTURE: the door mosaic itself, red / coral / mint / paper, inked outlines.
+COLOUR and TYPE: tomato red, coral, mint on warm paper; Homemade Apple script for everything.
+LAYOUT: modest title, then the full mosaic; a card pops up with the day's surprise.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f3efe6,#1d1a1a);--paper:light-dark(#fefcf8,#2a2524);--ink:light-dark(#1b1717,#f4ede4);
+--red:#c9303a;--coral:#ea5b49;--mint:#93e2b8;--line:light-dark(#1b1717,#0d0b0b);--soft:light-dark(#6b625c,#b9aea4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.9 "Homemade Apple",cursive;overflow-x:clip;
+background:#1f3a24 url(greenbg.jpg) repeat;background-size:900px auto}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px) 48px}
+.board{background:var(--paper);border:2.5px solid var(--line);border-radius:6px;}
+header{padding:clamp(14px,2.4vw,24px) clamp(14px,2.5vw,24px) 2px;text-align:center}
+h1{font:clamp(26px,4.6vw,40px)/1.5 "Homemade Apple",cursive;margin:0;text-wrap:balance}
+h1 span{display:inline-block;transform:rotate(-2deg)}
+
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(78px,13vw,128px);grid-auto-flow:dense;gap:clamp(6px,1.2vw,12px);
+padding:clamp(8px,1.5vw,16px)}
+.cell{position:relative}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+.inside{z-index:0;cursor:pointer;position:absolute;inset:0;border:2.5px solid var(--line);border-radius:3px;background:light-dark(#fff,#3a3230);display:grid;place-items:center;overflow:hidden}
+.inside svg{width:72%;height:72%;max-width:120px}.inside img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}.card .art img{width:100%;height:100%;object-fit:contain}.card .art.wide{width:100%;height:auto}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:250px;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:6px;height:100%}.card .art .slide img{max-width:100%;max-height:236px;width:auto;height:auto;object-fit:contain}.gnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}.card .arrow{font-family:system-ui,sans-serif;background:var(--paper);color:var(--ink);padding:0;width:44px;font-size:26px;line-height:1;box-shadow:2px 2px 0 var(--line)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);margin:0 3px}.dot.on{background:var(--red)}.card p{text-wrap:pretty}
+.door{position:absolute;inset:0;width:100%;border:2.5px solid var(--line);border-radius:3px;cursor:pointer;padding:0;color:#1b1717;
+z-index:1;transform-origin:left center;transform:perspective(900px) rotateY(0deg);transition:transform .7s cubic-bezier(.3,1.3,.5,1);font:inherit;
+background-repeat:no-repeat;background-size:cover;background-position:var(--bp,center)}
+.door.pt1{background-image:url(p1.jpg)}.door.pt2{background-image:url(p2.jpg)}.door.pt3{background-image:url(p3.jpg)}.door.pt6{background-image:url(p6.jpg)}.door.pt7{background-image:url(p7.jpg)}.door.pt8{background-image:url(p8.jpg)}.door.pt9{background-image:url(p9.jpg);background-position:center 68%}.door.pt10{background-image:url(p10.jpg)}.door.pt11{background-image:url(p11.jpg)}.door.pt12{background-image:url(p12.jpg)}.door.pt13{background-image:url(p13.jpg)}.door.pt14{background-image:url(p14.jpg);background-size:max(118%,300px) auto;background-position:0 30%}.door.pt15{background-image:url(p15.jpg)}.door.dk .num{color:#fbf8f1}.door.pt5{background-image:url(p5.jpg)}
+.door:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.door.red{background-color:var(--red)}.door.coral{background-color:var(--coral)}.door.mint{background-color:var(--mint)}.door.paper{background-color:#fbf8f1}
+.num{position:absolute;font:clamp(24px,4.6vw,48px)/1.4 "Homemade Apple",cursive;color:#1b1717;inset:0;display:grid;place-items:center}
+.small .num{inset:auto auto auto 10px;top:4px;font-size:clamp(18px,2.8vw,28px);display:block}
+.deco{position:absolute;inset:22% 10% 8%;display:grid;place-items:center}.deco svg{width:100%;height:100%}
+.door.locked{cursor:not-allowed}
+.door.locked::after{content:"";position:absolute;right:8px;bottom:8px;width:14px;height:12px;border:2px solid #1b1717;border-radius:2px;background:#fbf8f1}
+.door.locked::before{content:"";position:absolute;right:10px;bottom:18px;width:10px;height:9px;border:2px solid #1b1717;border-bottom:0;border-radius:6px 6px 0 0}
+.door.open{transform:perspective(900px) rotateY(-105deg);box-shadow:none;z-index:3}
+.door.shake{animation:shake .4s}
+@keyframes shake{25%{translate:-5px}75%{translate:5px}}
+.star{position:absolute;font:14px sans-serif;color:var(--line)}
+.modal{position:fixed;inset:0;background:#0007;display:none;place-items:center;padding:16px;z-index:5}
+.modal.on{display:grid}
+.card{background:var(--paper);border:2.5px solid var(--line);box-shadow:7px 7px 0 var(--line);border-radius:6px;max-width:420px;width:100%;padding:24px 24px 20px;text-align:center;animation:pop .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.7) rotate(-4deg);opacity:0}}
+.card .day{font:26px/1.6 "Homemade Apple",cursive;margin:0}
+.card .art{width:200px;height:200px;margin:8px auto}.card .art svg{width:100%;height:100%}
+.card h2{font:20px/1.6 "Homemade Apple",cursive;margin:4px 0 6px}
+.card p{font-size:16px;line-height:1.9;margin:0 0 16px}
+.card #close{display:inline-grid;place-items:center;padding:6px 28px}.card button{font:16px/1.6 "Homemade Apple",cursive;background:var(--red);color:#fff;border:2.5px solid var(--line);border-radius:4px;padding:8px 24px;min-height:44px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 30px;display:flex;align-items:center;gap:14px;background:var(--paper);color:var(--ink);border:2.5px solid var(--line);border-radius:14px;padding:10px 18px 10px 10px;width:min(380px,calc(100vw - 28px));opacity:0;transition:opacity .25s,translate .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none;z-index:6}
+.toast.on{opacity:1;translate:-50% 0}
+.toast img{width:84px;height:84px;flex:none;border-radius:10px;object-fit:cover;border:2px solid var(--line);rotate:-4deg}
+.toast b{display:block;font:20px/1.5 "Homemade Apple",cursive;font-weight:400}
+.toast span{display:block;font-size:14px;line-height:1.6}
+@media(max-width:600px){.cell:last-child{grid-column:1/-1}.grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:84px}}
+@media(prefers-reduced-motion:reduce){.door,.card{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="board">
+    <header><h1>Merry Christmas, my eternal love.</h1></header>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="card">
+    <p class="day" id="mDay"></p>
+    <div class="art" id="mArt"></div>
+    <h2 id="mTitle"></h2>
+    <p id="mText"></p>
+    <button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#fff" stroke="#1b1717" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"><img src="peek.jpg" alt="An unimpressed side-eye"><div><b id="tTitle"></b><span id="tText"></span></div></div>
+<script>
+{
+const S='fill="none" stroke="#1b1717" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const R='#c9303a',C='#ea5b49',M='#93e2b8',W='#fbf8f1',Y='#fbe36b',B='#8a5a3b';
+const art={
+mitten:`<path d="M30 80V45c0-18 12-28 25-28s24 10 24 26v37z" fill="${R}" ${S}/><path d="M30 55c-12-2-16 8-10 16s14 4 14 4" fill="${R}" ${S}/><rect x="26" y="78" width="56" height="14" rx="4" fill="${W}" ${S}/><path d="M40 40l4 4m10-10l4 4m6 12l4 4" ${S}/>`,
+candle:`<rect x="34" y="40" width="34" height="50" rx="4" fill="${C}" ${S}/><path d="M51 40V30" ${S}/><path d="M51 12c6 7 6 13 0 16-6-3-6-9 0-16z" fill="${Y}" ${S}/><rect x="38" y="56" width="26" height="12" fill="${W}" ${S}/>`,
+tree:`<path d="M50 10L24 46h12L18 72h64L64 46h12z" fill="${M}" ${S}/><rect x="44" y="72" width="12" height="16" fill="${B}" ${S}/><circle cx="42" cy="52" r="3.5" fill="${R}" ${S}/><circle cx="60" cy="62" r="3.5" fill="${Y}" ${S}/><circle cx="52" cy="34" r="3.5" fill="${C}" ${S}/>`,
+gift:`<rect x="20" y="42" width="60" height="44" fill="${R}" ${S}/><rect x="16" y="30" width="68" height="14" fill="${M}" ${S}/><path d="M50 30v56" ${S}/><path d="M50 30c-10-14-26-10-18 0zm0 0c10-14 26-10 18 0z" fill="${Y}" ${S}/>`,
+mug:`<path d="M22 38h46v34c0 10-8 16-16 16H38c-8 0-16-6-16-16z" fill="${C}" ${S}/><path d="M68 46c14 0 14 22 0 22" ${S}/><path d="M34 28c-4-6 4-8 0-14m14 14c-4-6 4-8 0-14m14 14c-4-6 4-8 0-14" ${S}/><path d="M30 54h30" stroke="${W}" stroke-width="4"/>`,
+snowflake:`<g ${S}><path d="M50 12v76M17 31l66 38M17 69l66-38"/><path d="M42 18l8 8 8-8M42 82l8-8 8 8M18 41l11-3-3-11M82 59l-11 3 3 11M26 73l3-11-11-3M74 27l-3 11 11 3"/></g>`,
+star:`<path d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="${Y}" ${S}/>`,
+sock:`<path d="M38 12h26v44l14 14c8 8 2 22-10 20-4 0-8-2-11-5L38 66z" fill="${R}" ${S}/><rect x="34" y="12" width="34" height="14" fill="${W}" ${S}/><path d="M60 78l8 8" ${S}/>`,
+bell:`<path d="M50 16c-16 0-22 14-22 30v14l-8 12h60l-8-12V46c0-16-6-30-22-30z" fill="${Y}" ${S}/><circle cx="50" cy="80" r="6" fill="${R}" ${S}/><path d="M42 16c0-8 16-8 16 0" ${S}/>`,
+snowman:`<circle cx="50" cy="66" r="22" fill="${W}" ${S}/><circle cx="50" cy="34" r="15" fill="${W}" ${S}/><path d="M50 36l12 3-12 2" fill="${C}" ${S}/><path d="M36 22h28M40 22l2-12h16l2 12" fill="${R}" ${S}/><circle cx="45" cy="31" r="1.5" fill="#1b1717"/><circle cx="55" cy="31" r="1.5" fill="#1b1717"/><path d="M36 46c8 4 20 4 28 0l2 10" stroke="${M}" stroke-width="6" fill="none"/>`,
+cookie:`<path d="M50 14a8 8 0 0 1 8 8 8 8 0 0 1-4 7l20 10c6 3 2 11-4 9l-12-5 6 30c1 6-7 8-9 2l-5-16-5 16c-2 6-10 4-9-2l6-30-12 5c-6 2-10-6-4-9l20-10a8 8 0 0 1-4-7 8 8 0 0 1 8-8z" fill="${B}" ${S}/><path d="M44 50h12M44 58h12" stroke="${W}" stroke-width="3"/><circle cx="46" cy="20" r="1.5" fill="#1b1717"/><circle cx="54" cy="20" r="1.5" fill="#1b1717"/>`,
+ornament:`<circle cx="50" cy="56" r="28" fill="${M}" ${S}/><rect x="42" y="20" width="16" height="10" fill="${Y}" ${S}/><path d="M24 50c16 8 36 8 52 0M26 66c16 8 32 8 48 0" ${S}/><path d="M46 20c0-8 8-8 8 0" ${S}/>`
+};
+const pics={key:'An ornate silver key',slippers:'Fluffy dachshund slippers',mugs:'Two mugs that say amour',swan:'A silver bookmark shaped like a swan',klimt:'A bookmark printed with Klimt\u2019s The Kiss, with a gold tassel',dog:'A spotty plush puppy keychain',cat:'A black plush kitten keychain holding a fish',sweater:'A cosy patterned wool sweater with little sheep',mice:'Two woven toy mice',bones:'Three tweed plush dog bones',fish:'A canvas fish toy',paper:'A plush newspaper toy',pyjamas:'Green striped fleece pyjamas with little dachshunds',cosysocks:'Fluffy white socks with teddy bears',scarf:'A hand-knitted patchwork scarf',potion:'A heart-shaped glass bottle with a silver crown',cap:'A green cap that says Pretty Good Boy',shirt:'A black T-shirt that says Certified Good Boy',lego:'The Kiss by Klimt, as a Lego Art set',fdog:'A handmade yellow felt dog plush',fboy:'A handmade felt plush in a white hat and blue shirt',fstar:'A handmade yellow felt star plush',recipes:'A gingham recipe book',tarot:'A deck of tarot cards',polaroids:'Two instant photos',locket:'A silver heart locket engraved with an M',swancandle:'A swan lovers scented candle in a glass jar',camera:'A silver digital camera with a wrist strap',rings:'Two stacked silver rings engraved: In this life & the next',toothbrush:'Two toothbrushes with heart-shaped bristles',bouquet:'A bouquet of pink lilies and roses wrapped in kraft paper'};
+const img=k=>`<img src="${k}.webp" alt="${pics[k]}">`;
+const thumb=k=>Array.isArray(k)?img(k[0]):svg(k);
+const svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${art[k]}</svg>`;
+const days=[
+[['key','slippers','mugs','toothbrush'],'You are my home','A key to the RV, because you\u2019re always welcome everywhere I go. You\u2019ll find your slippers by the door, waiting for you to enter with a hot cup of tea and a toothbrush.'],
+[['bouquet'],'Flowers for you','The lily means I dare you to love me. I do dare you to love me forever. Think you can win?'],
+[['sweater'],'I give you my sweater','Because I like you better.'],
+[['dog','cat'],'Pocket-sized babies','So you can carry your loves with you wherever you go.'],
+[['pyjamas','cosysocks'],'Beautiful boy','I couldn\u2019t get the thought of you in pyjamas out of my head since the day you showed up to the RV to kiss me for the first time. The socks are a plus.'],
+[['rings'],'My promise to you','Until the day comes for us to wear wedding rings.'],
+[['scarf'],'Made with love','Ever since I saw you, I knew you\u2019d look lovely with one of my knitted scarves around your neck.'],
+[['recipes'],'World\u2019s flavors','In here I gathered all the recipes I wrote down from old ladies throughout the year. For when you\u2019re looking for inspiration or to discover a new comfort meal.'],
+[['swan','klimt'],'Bookmarks that reminded me of you','Because I want to spend my whole life reading your notes on the margin.'],
+[['tarot'],'You are me, I am you','I felt it fitting that I gift you a deck of tarot cards, since you are a witch by association.'],
+[['lego'],'Legendary lovers','When I see them, I see us. We did the puzzle, now it\u2019s the Lego\u2019s turn.'],
+[['cap','shirt'],'My puppy','Despite the state of your puppy points, you\u2019re still a good boy, the best even.'],
+[['swancandle'],'Like the swans','At times it feels like we\u2019re the only lovers ever. Does it feel the same to you?'],
+[['fdog','fboy','fstar'],'Aftermath of failing','I could not make fugglers who looked like us despite many attempts, so I settled for the next best thing, and a star.'],
+[['potion'],'The language of the trees','A potion made just for you. It\u2019ll make you temporarily able to hear and understand what the trees are saying.'],
+[['camera'],'Weekend memories','Here are all the pictures I took with Oscar and Odessa.'],
+[['mice','bones','fish','paper'],'For my two babies','Allow me to be selfish for this one. This is my attempt for them to love me more by associating my scent with fun, disguised as a gift.'],
+['tree','Evergreen','Go somewhere green today — a park, a garden, even a houseplant counts.'],
+[['locket','polaroids'],'Because I know you like me','More pictures to tuck into your wallet, and my initial to rest on your chest.'],
+['bell','Sing along','Put on a holiday song and sing it loudly. Nobody’s judging.'],
+['cookie','Sweet trade','Swap a recipe with a friend or family member.'],
+['sock','Hang it up','Hang a stocking or a little bag for small surprises.'],
+['ornament','Nearly there','Write a card to someone you love. One more sleep after tomorrow!'],
+['snowman','Christmas Eve','You made it! Rest, enjoy, and have the merriest Christmas.']
+];
+// mosaic shape: size class per day (index 0 = day 1)
+const shape=['h2','h2','w2','h2','h2','','h2','h2','w2','h2','','','h2','','w2 h2','w2','h2','','','w2','','','w2','w2'];
+const colors=['red','coral','mint','red','paper','paper','mint','coral','coral','coral','mint','red','paper','mint','red','mint','red','paper','coral','paper','coral','mint','mint','red'];
+const pat=[14,2,9,3,13,6,5,3,8,10,11,12,7,13,2,9,7,15,10,14,5,1,11,8];
+const KEY='advent-opened-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+let opened=new Set(load());
+const UNLOCK_ALL=false; // temporary: set to false to bring the daily lock back
+const preview=UNLOCK_ALL||location.hash==='#preview';
+function unlockedUpTo(){
+  if(preview)return 24;
+  const n=new Date(),m=n.getMonth(),d=n.getDate();
+  if(m===11)return Math.min(d,24);
+  if(m===0)return 24; // January: everything stays open
+  return 0;
+}
+const grid=document.getElementById('grid');
+function render(){
+  const up=unlockedUpTo();
+  grid.innerHTML=days.map((x,i)=>{
+    const d=i+1,cls=shape[i],big=cls.includes('h2')||cls.includes('w2');
+    const locked=d>up,isOpen=opened.has(d)&&!locked;
+    return `<div class="cell ${cls}${isOpen?' isopen':''}">
+      <div class="inside">${thumb(x[0])}</div>
+      <button class="door ${colors[i]} pt${pat[i]}${[12,13,14,15].includes(pat[i])?' dk':''} ${big?'':'small'} ${locked?'locked':''} ${isOpen?'open':''}" data-d="${d}" type="button"
+        aria-label="December ${d}${locked?', locked':isOpen?', opened':''}">
+        <span class="num">${d}</span>${big&&!locked?'':''}
+      </button></div>`;
+  }).join('');
+}
+const modal=document.getElementById('modal'),toast=document.getElementById('toast');
+let tt;
+const peeks=[['Caught you.','I saw that. Door {d} stays shut until December {d}.'],['Excuse me?','Hands off, that one is for December {d}.'],['Nice try.','Patience, my love. {n} for door {d}.'],['Not yet.','Peeking gets you nothing but this look. Come back on December {d}.'],['Hmm.','Go open the doors you\u2019re allowed to. This one waits for December {d}.']];
+let pk=-1;
+function peek(d,n){pk=(pk+1+Math.floor(Math.random()*(peeks.length-1)))%peeks.length;const[t,x]=peeks[pk];document.getElementById('tTitle').textContent=t;document.getElementById('tText').textContent=x.replaceAll('{d}',d).replace('{n}',n===1?'Just 1 more sleep':n+' more sleeps');toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3200)}
+function show(d){
+  const [k,t,p]=days[d-1];
+  document.getElementById('mDay').textContent=`December ${d}`;
+  const a=document.getElementById('mArt');
+  const gal=Array.isArray(k)&&k.length>1;
+  a.classList.toggle('wide',Array.isArray(k));
+  a.innerHTML=Array.isArray(k)&&!gal?`<div class="gal">${k.map(p=>`<div class="slide">${img(p)}</div>`).join('')}</div>`:gal?`<div class="gal" id="gal">${k.map(p=>`<div class="slide">${img(p)}</div>`).join('')}</div>
+    <div class="gnav"><button class="arrow" type="button" data-step="-1" aria-label="Previous photo">\u2039</button>
+    <span id="dots">${k.map((p,i)=>`<span class="dot${i?'':' on'}"></span>`).join('')}</span>
+    <button class="arrow" type="button" data-step="1" aria-label="Next photo">\u203a</button></div>`:svg(k);
+  const g=document.getElementById('gal');
+  if(g){g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);[...document.querySelectorAll('#dots .dot')].forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true})}
+  document.getElementById('mTitle').textContent=t;
+  document.getElementById('mText').textContent=p;
+  modal.classList.add('on');document.getElementById('close').focus();
+}
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.door');if(!b)return;
+  const d=+b.dataset.d,up=unlockedUpTo();
+  if(d>up){
+    b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+    peek(d,d-new Date().getDate());return;
+  }
+  if(!opened.has(d)){opened.add(d);save([...opened]);b.classList.add('open');b.parentNode.classList.add('isopen');setTimeout(()=>{show(d);render()},550)}
+  else{opened.delete(d);save([...opened]);b.classList.remove('open');setTimeout(()=>{b.parentNode.classList.remove('isopen');render()},700)}
+});
+grid.addEventListener('click',e=>{const c=e.target.closest('.inside');if(c)c.nextElementSibling.click()});
+const hide=()=>modal.classList.remove('on');
+document.getElementById('close').addEventListener('click',hide);
+modal.addEventListener('click',e=>{if(e.target===modal)hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(modal.classList.contains('on')&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))step(e.key==='ArrowLeft'?-1:1)});
+function step(n){const g=document.getElementById('gal');if(!g)return;const c=g.children.length,i=(Math.round(g.scrollLeft/g.clientWidth)+n+c)%c;g.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
+modal.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)step(+b.dataset.step)});
+window.addEventListener('hashchange',()=>location.reload());
+render();
+setInterval(()=>{if(unlockedUpTo()!==+grid.dataset.up){grid.dataset.up=unlockedUpTo();render()}},60000);
+grid.dataset.up=unlockedUpTo();
+}
+</script>
+</body>
+</html>
