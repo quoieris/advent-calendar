@@ -32,7 +32,7 @@ padding:clamp(8px,1.5vw,16px)}
 .cell{position:relative}
 .w2{grid-column:span 2}.h2{grid-row:span 2}
 .inside{z-index:0;cursor:pointer;position:absolute;inset:0;border:2.5px solid var(--line);border-radius:3px;background:light-dark(#fff,#3a3230);display:grid;place-items:center;overflow:hidden}
-.inside svg{width:72%;height:72%;max-width:120px}.inside img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}.card .art img{width:100%;height:100%;object-fit:contain}.card .art.wide{width:100%;height:auto}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:250px;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:6px;height:100%}.card .art .slide img{max-width:100%;max-height:236px;width:auto;height:auto;object-fit:contain}.gnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}.card .arrow{font-family:system-ui,sans-serif;background:var(--paper);color:var(--ink);padding:0;width:44px;font-size:26px;line-height:1;box-shadow:2px 2px 0 var(--line)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);margin:0 3px}.dot.on{background:var(--red)}.card p{text-wrap:pretty}
+.inside svg{width:72%;height:72%;max-width:120px}.inside img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}.card .art img{width:100%;height:100%;object-fit:contain}.card .art.wide{width:100%;height:auto}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:250px;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:6px;height:100%}.card .art .slide img{max-width:100%;max-height:236px;width:auto;height:auto;object-fit:contain}.gnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}.card .arrow{font-family:system-ui,sans-serif;background:var(--paper);color:var(--ink);padding:0;width:44px;font-size:26px;line-height:1}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);margin:0 3px}.dot.on{background:var(--red)}.card p{text-wrap:pretty}
 .door{position:absolute;inset:0;width:100%;border:2.5px solid var(--line);border-radius:3px;cursor:pointer;padding:0;color:#1b1717;
 z-index:1;transform-origin:left center;transform:perspective(900px) rotateY(0deg);transition:transform .7s cubic-bezier(.3,1.3,.5,1);font:inherit;
 background-repeat:no-repeat;background-size:cover;background-position:var(--bp,center)}
@@ -51,13 +51,13 @@ background-repeat:no-repeat;background-size:cover;background-position:var(--bp,c
 .star{position:absolute;font:14px sans-serif;color:var(--line)}
 .modal{position:fixed;inset:0;background:#0007;display:none;place-items:center;padding:16px;z-index:5}
 .modal.on{display:grid}
-.card{background:var(--paper);border:2.5px solid var(--line);box-shadow:7px 7px 0 var(--line);border-radius:6px;max-width:420px;width:100%;padding:24px 24px 20px;text-align:center;animation:pop .45s cubic-bezier(.3,1.4,.5,1)}
+.card{background:var(--paper);border:2.5px solid var(--line);border-radius:6px;max-width:420px;width:100%;padding:24px 24px 20px;text-align:center;animation:pop .45s cubic-bezier(.3,1.4,.5,1)}
 @keyframes pop{from{transform:scale(.7) rotate(-4deg);opacity:0}}
 .card .day{font:26px/1.6 "Homemade Apple",cursive;margin:0}
 .card .art{width:200px;height:200px;margin:8px auto}.card .art svg{width:100%;height:100%}
 .card h2{font:20px/1.6 "Homemade Apple",cursive;margin:4px 0 6px}
-.card p{font-size:16px;line-height:1.9;margin:0 0 16px}
-.card #close{display:inline-grid;place-items:center;padding:6px 28px}.card button{font:16px/1.6 "Homemade Apple",cursive;background:var(--red);color:#fff;border:2.5px solid var(--line);border-radius:4px;padding:8px 24px;min-height:44px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.card p{white-space:pre-line;font-size:16px;line-height:1.9;margin:0 0 16px}
+.card #close{display:inline-grid;place-items:center;padding:6px 28px}.card button{font:16px/1.6 "Homemade Apple",cursive;background:var(--red);color:#fff;border:2.5px solid var(--line);border-radius:4px;padding:8px 24px;min-height:44px;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:22px;translate:-50% 30px;display:flex;align-items:center;gap:14px;background:var(--paper);color:var(--ink);border:2.5px solid var(--line);border-radius:14px;padding:10px 18px 10px 10px;width:min(380px,calc(100vw - 28px));opacity:0;transition:opacity .25s,translate .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none;z-index:6}
 .toast.on{opacity:1;translate:-50% 0}
 .toast img{width:84px;height:84px;flex:none;border-radius:10px;object-fit:cover;border:2px solid var(--line);rotate:-4deg}
@@ -102,7 +102,7 @@ snowman:`<circle cx="50" cy="66" r="22" fill="${W}" ${S}/><circle cx="50" cy="34
 cookie:`<path d="M50 14a8 8 0 0 1 8 8 8 8 0 0 1-4 7l20 10c6 3 2 11-4 9l-12-5 6 30c1 6-7 8-9 2l-5-16-5 16c-2 6-10 4-9-2l6-30-12 5c-6 2-10-6-4-9l20-10a8 8 0 0 1-4-7 8 8 0 0 1 8-8z" fill="${B}" ${S}/><path d="M44 50h12M44 58h12" stroke="${W}" stroke-width="3"/><circle cx="46" cy="20" r="1.5" fill="#1b1717"/><circle cx="54" cy="20" r="1.5" fill="#1b1717"/>`,
 ornament:`<circle cx="50" cy="56" r="28" fill="${M}" ${S}/><rect x="42" y="20" width="16" height="10" fill="${Y}" ${S}/><path d="M24 50c16 8 36 8 52 0M26 66c16 8 32 8 48 0" ${S}/><path d="M46 20c0-8 8-8 8 0" ${S}/>`
 };
-const pics={key:'An ornate silver key',slippers:'Fluffy dachshund slippers',mugs:'Two mugs that say amour',swan:'A silver bookmark shaped like a swan',klimt:'A bookmark printed with Klimt\u2019s The Kiss, with a gold tassel',dog:'A spotty plush puppy keychain',cat:'A black plush kitten keychain holding a fish',sweater:'A cosy patterned wool sweater with little sheep',mice:'Two woven toy mice',bones:'Three tweed plush dog bones',fish:'A canvas fish toy',paper:'A plush newspaper toy',pyjamas:'Green striped fleece pyjamas with little dachshunds',cosysocks:'Fluffy white socks with teddy bears',scarf:'A hand-knitted patchwork scarf',potion:'A heart-shaped glass bottle with a silver crown',cap:'A green cap that says Pretty Good Boy',shirt:'A black T-shirt that says Certified Good Boy',lego:'The Kiss by Klimt, as a Lego Art set',fdog:'A handmade yellow felt dog plush',fboy:'A handmade felt plush in a white hat and blue shirt',fstar:'A handmade yellow felt star plush',recipes:'A gingham recipe book',tarot:'A deck of tarot cards',polaroids:'Two instant photos',locket:'A silver heart locket engraved with an M',swancandle:'A swan lovers scented candle in a glass jar',camera:'A silver digital camera with a wrist strap',rings:'Two stacked silver rings engraved: In this life & the next',toothbrush:'Two toothbrushes with heart-shaped bristles',bouquet:'A bouquet of pink lilies and roses wrapped in kraft paper'};
+const pics={key:'An ornate silver key',slippers:'Fluffy dachshund slippers',mugs:'Two mugs that say amour',swan:'A silver bookmark shaped like a swan',klimt:'A bookmark printed with Klimt\u2019s The Kiss, with a gold tassel',dog:'A spotty plush puppy keychain',cat:'A black plush kitten keychain holding a fish',sweater:'A cosy patterned wool sweater with little sheep',mice:'Two woven toy mice',bones:'Three tweed plush dog bones',fish:'A canvas fish toy',paper:'A plush newspaper toy',pyjamas:'Green striped fleece pyjamas with little dachshunds',cosysocks:'Fluffy white socks with teddy bears',scarf:'A hand-knitted patchwork scarf',potion:'A heart-shaped glass bottle with a silver crown',cap:'A green cap that says Pretty Good Boy',shirt:'A black T-shirt that says Certified Good Boy',lego:'The Kiss by Klimt, as a Lego Art set',fdog:'A handmade yellow felt dog plush',fboy:'A handmade felt plush in a white hat and blue shirt',fstar:'A handmade yellow felt star plush',recipes:'A gingham recipe book',tarot:'A deck of tarot cards',polaroids:'Two instant photos',locket:'A silver heart locket engraved with an M',swancandle:'A swan lovers scented candle in a glass jar',camera:'A silver digital camera with a wrist strap',ticket:'Two tickets to Carnival Night on December 27',musicbox:'A wooden music box with a twirling ballerina',lemon:'A young lemon tree in a terracotta pot',portrait:'A framed collage of our winter photos',apron:'A leopard-print apron',collar:'A leather collar with an engraved tag',rings:'Two stacked silver rings engraved: In this life & the next',toothbrush:'Two toothbrushes with heart-shaped bristles',bouquet:'A bouquet of pink lilies and roses wrapped in kraft paper'};
 const img=k=>`<img src="${k}.webp" alt="${pics[k]}">`;
 const thumb=k=>Array.isArray(k)?img(k[0]):svg(k);
 const svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${art[k]}</svg>`;
@@ -124,13 +124,13 @@ const days=[
 [['potion'],'The language of the trees','A potion made just for you. It\u2019ll make you temporarily able to hear and understand what the trees are saying.'],
 [['camera'],'Weekend memories','Here are all the pictures I took with Oscar and Odessa.'],
 [['mice','bones','fish','paper'],'For my two babies','Allow me to be selfish for this one. This is my attempt for them to love me more by associating my scent with fun, disguised as a gift.'],
-['tree','Evergreen','Go somewhere green today — a park, a garden, even a houseplant counts.'],
+[['musicbox'],'Telomeres','I hope the music box is faithful to this sweet song.\n\nHappy one month, and to forever.'],
 [['locket','polaroids'],'Because I know you like me','More pictures to tuck into your wallet, and my initial to rest on your chest.'],
-['bell','Sing along','Put on a holiday song and sing it loudly. Nobody’s judging.'],
-['cookie','Sweet trade','Swap a recipe with a friend or family member.'],
-['sock','Hang it up','Hang a stocking or a little bag for small surprises.'],
-['ornament','Nearly there','Write a card to someone you love. One more sleep after tomorrow!'],
-['snowman','Christmas Eve','You made it! Rest, enjoy, and have the merriest Christmas.']
+[['apron'],'Cook for me','With nothing else but this.'],
+[['lemon'],'Our lemon tree, our home','Lemon seeds in a pot that we can plant in our backyard one day.'],
+[['portrait'],'Portrait of us','To all the memories we made and will make.'],
+[['collar'],'You belong to me','I got my name engraved on it.'],
+[['ticket'],'Be my date','Because I want to see your sweet face illuminated with hundreds of little soft lights. Will you go to the carnival with me?'],
 ];
 // mosaic shape: size class per day (index 0 = day 1)
 const shape=['h2','h2','w2','h2','h2','','h2','h2','w2','h2','','','h2','','w2 h2','w2','h2','','','w2','','','w2','w2'];
@@ -140,7 +140,7 @@ const KEY='advent-opened-v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
 const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
 let opened=new Set(load());
-const UNLOCK_ALL=false; // temporary: set to false to bring the daily lock back
+const UNLOCK_ALL=false; // daily lock on; set to true to unlock every door
 const preview=UNLOCK_ALL||location.hash==='#preview';
 function unlockedUpTo(){
   if(preview)return 24;
